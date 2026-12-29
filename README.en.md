@@ -4,7 +4,13 @@
 
 [![Skill checks](https://github.com/tigerliu1010/lc-test-robot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tigerliu1010/lc-test-robot/actions/workflows/ci.yml)
 
-A Codex skill for testing apps against product requirements and reviewing the experience of using them. It designs cases from your project, runs the tools available on your machine, and links each finding to evidence and a retest plan.
+**Fully automated regression testing for vibe coding projects.** After you describe a feature change and Codex implements it, one prompt can take you from the latest diff to a test report. The skill designs cases, runs local tools, and links findings to evidence, severity ratings and usability recommendations.
+
+```text
+$lc-test-robot Test my latest changes. Find the affected flows, check everyday use, edge cases and error recovery, then tell me what should block release.
+```
+
+Even without a written spec, the skill can start from user tasks and the existing interface. It labels assumptions in the report. Full automation requires a runnable app, working test tools and the right permissions. The report flags checks that still need a physical device, manual approval or an unavailable external service.
 
 Consider a notes app that allows three entries. The fourth entry is rejected exactly as specified. A usability review can still ask whether showing the remaining capacity earlier would save people time. The report keeps that suggestion separate from confirmed defects.
 
