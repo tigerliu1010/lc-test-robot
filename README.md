@@ -1,18 +1,24 @@
 # LC- Test- Robot
 
+**简体中文** · [English](README.en.md) · [示例报告](examples/sample-report.md) · [正式版本](https://github.com/tigerliu1010/lc-test-robot/releases)
+
+[![Skill checks](https://github.com/tigerliu1010/lc-test-robot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tigerliu1010/lc-test-robot/actions/workflows/ci.yml)
+
 一个面向 Codex 的中文应用测试技能。从项目需求和用户任务生成测试用例，调用可用的本地测试工具，输出包含复现证据、风险等级和产品改进建议的 Markdown 报告。
 
 假设产品规定“最多保存三条，提交第四条时才提示”。测试既要确认第四条没有覆盖旧数据，也要追问用户是否应该在填写前看到剩余名额。前者可以验收通过，后者仍可作为设计建议进入报告。
 
 ## 安装与调用
 
-将仓库克隆到本机 Codex 技能目录。以下命令适用于 macOS 和 Linux，已有同名技能时请先核对来源和本地修改。
+从 [Releases](https://github.com/tigerliu1010/lc-test-robot/releases) 下载正式版 ZIP，把解压得到的 `lc-test-robot` 目录放入本机 Codex 技能目录，确认 `SKILL.md` 就在该目录下。
+
+也可以克隆仓库，跟踪主分支更新。以下命令适用于 macOS 和 Linux，已有同名技能时请先核对来源和本地修改。
 
 ```sh
 git clone https://github.com/tigerliu1010/lc-test-robot.git "${CODEX_HOME:-$HOME/.codex}/skills/lc-test-robot"
 ```
 
-也可以下载仓库，解压后将包含 `SKILL.md` 的目录命名为 `lc-test-robot`，放入 Codex 的 `skills` 目录。在目标应用项目中开启新会话，输入以下任一请求。
+在目标应用项目中开启新会话，输入以下任一请求。
 
 ```text
 $lc-test-robot 用 L1 复测本次搜索修复，核对删除、返回和刷新后的结果。
@@ -32,14 +38,24 @@ $lc-test-robot 做 L3 发布评审，重点检查账号切换、数据恢复和�
 
 ## 报告与复测
 
+[查看脱敏示例报告](examples/sample-report.md)。演示网页删除一条短句后，如果马上新增一条，刷新后一切正常。如果不再新增就直接刷新，被移除的短句却会再次出现。报告将桌面和窄屏上的两次失败归为同一个 P1 缺陷，并单列一条符合需求但值得优化的体验建议。
+
+[样例数据](examples/sample.json)和[观察记录](examples/observations.json)只含合成短句及测试结果。在仓库根目录运行以下命令可重建报告。每次运行请使用新的输出文件名。
+
+```sh
+python3 scripts/robot.py report examples/sample.json examples/report.md
+```
+
 - [测试方法](references/cases.md) 包含正常流程、卡控边界、特殊交互、隐私、数据恢复与可用性评审。
 - [报告格式和示例](references/report.md) 说明如何按 P0 至 P3 分级，关联需求、操作、结果和证据。复用基线时清空旧结果，未复核的问题继续开放。
 - [报告脚本](scripts/robot.py) 使用 Python 3.9+ 标准库，支持环境探测、建立记录、检查关联和生成报告。应用测试由 Codex 调用项目工具执行。
 
-在仓库根目录运行以下命令可检查报告脚本。测试仅使用合成记录，无需设备或账号。
+## 自动化检查
+
+[GitHub Actions](https://github.com/tigerliu1010/lc-test-robot/actions/workflows/ci.yml) 在分支推送和拉取请求时，使用 Linux、macOS 与 Windows 检查技能文件、报告脚本和示例一致性。可在仓库根目录运行相同的测试，无需设备或账号。
 
 ```sh
-python3 -B tests/test_robot.py
+python3 -B -m unittest discover -s tests -v
 ```
 
 ## 数据与权限
