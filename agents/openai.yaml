@@ -1,0 +1,4 @@
+interface:
+  display_name: "LC- Test- Robot"
+  short_description: "分层测试手机、平板、桌面与 Web 应用，核对需求并评估用户体验，输出分级问题清单"
+  default_prompt: "请用 $lc-test-robot 测试当前应用，按最近改动设计用例，核对产品文档，从用户和外部视角评审设计，并输出带证据和风险评级的测试报告。"

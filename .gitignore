@@ -1,0 +1,31 @@
+# Local settings, caches and credentials
+.DS_Store
+.idea/
+.vscode/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+*.keystore
+*.jks
+
+# Test artifacts may contain user or device data
+qa-runs/
+docs/qa/
+evidence/
+reports/
+screenshots/
+playwright-report/
+test-results/
+*.log
+run.json
+report.md
+!references/report.md
+*.zip
